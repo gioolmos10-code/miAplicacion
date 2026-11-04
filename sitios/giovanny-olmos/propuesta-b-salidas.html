@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giovanny Olmos Espejel · Próxima salida</title>
+<meta name="description" content="Giovanny Olmos Espejel, agile coach. Talleres, liderazgo y transformación ágil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* Propuesta B — «Próxima salida»: el tablero de una estación. Cambiar es un viaje. */
+  :root {
+    --fondo: #121212;
+    --panel: #1D1D1B;
+    --celda: #262624;
+    --ambar: #FFB000;
+    --claro: #EDE6D6;
+    --suave: #A39B8B;
+    --verde: #7BD88F;
+    --titulo: "Big Shoulders Display", Impact, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --margen: clamp(16px, 4vw, 56px);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--fondo); color: var(--claro); font-family: var(--mono); font-size: 16px; line-height: 1.6; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
+
+  .barra {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 12px var(--margen); background: var(--ambar); color: var(--fondo);
+    font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 13px;
+  }
+  .barra nav { display: flex; gap: 18px; }
+  .barra nav a { text-decoration: none; }
+  .barra nav a:hover { text-decoration: underline; }
+
+  /* Tablero principal */
+  .tablero { padding: clamp(32px, 6vw, 80px) var(--margen) clamp(40px, 6vw, 72px); }
+  .tablero .cab { display: flex; justify-content: space-between; align-items: baseline; color: var(--suave); text-transform: uppercase; letter-spacing: .12em; font-size: 13px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+  .reloj { color: var(--ambar); font-weight: 700; font-size: 18px; }
+  .etiqueta { margin: 32px 0 12px; color: var(--suave); text-transform: uppercase; letter-spacing: .16em; font-size: 14px; }
+  h1 { margin: 0; font-size: 0; }
+  .flaps { display: flex; flex-wrap: wrap; gap: clamp(3px, .5vw, 6px); }
+  .flaps .palabra { display: flex; gap: clamp(2px, .4vw, 5px); margin-right: clamp(10px, 2vw, 22px); margin-bottom: clamp(4px, .8vw, 8px); }
+  .flap {
+    position: relative; display: inline-grid; place-items: center;
+    width: clamp(26px, 6vw, 84px); height: clamp(40px, 9vw, 122px);
+    background: var(--celda); color: var(--ambar); border-radius: 4px;
+    font-family: var(--titulo); font-weight: 900; font-size: clamp(30px, 7.4vw, 104px); line-height: 1;
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,.4);
+  }
+  .flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--fondo); opacity: .85; }
+  .intro { max-width: 60ch; margin: 36px 0 0; font-size: clamp(16px, 1.6vw, 19px); }
+  .intro strong { color: var(--ambar); }
+
+  /* Salidas = servicios */
+  section { padding: clamp(48px, 7vw, 96px) var(--margen); border-top: 1px solid #2c2c2a; }
+  h2 { font-family: var(--titulo); font-weight: 900; text-transform: uppercase; font-size: clamp(40px, 7vw, 92px); line-height: .95; margin: 0 0 32px; letter-spacing: .01em; }
+  h2 span { color: var(--ambar); }
+  .salidas { width: 100%; border-collapse: collapse; background: var(--panel); }
+  .salidas th { text-align: left; color: var(--suave); text-transform: uppercase; letter-spacing: .1em; font-size: 12px; font-weight: 400; padding: 14px 16px; border-bottom: 1px solid #333; }
+  .salidas td { padding: 22px 16px; border-bottom: 1px solid #2c2c2a; vertical-align: top; }
+  .salidas .destino { font-family: var(--titulo); font-weight: 700; font-size: clamp(24px, 2.6vw, 34px); text-transform: uppercase; color: var(--claro); line-height: 1.05; display: block; }
+  .salidas .detalle { color: var(--suave); display: block; margin-top: 6px; max-width: 52ch; }
+  .salidas .anden { font-family: var(--titulo); font-weight: 900; font-size: 40px; color: var(--ambar); line-height: 1; }
+  .estado { color: var(--verde); text-transform: uppercase; font-weight: 700; letter-spacing: .06em; font-size: 13px; white-space: nowrap; }
+  @media (max-width: 720px) {
+    .salidas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .salidas, .salidas tbody, .salidas tr, .salidas td { display: block; width: 100%; }
+    .salidas tr { padding: 18px 16px; border-bottom: 1px solid #333; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .salidas td { padding: 0; border: 0; }
+    .salidas td[data-col="destino"] { grid-column: 1 / -1; order: 2; }
+    .salidas td[data-col="formato"] { order: 3; color: var(--suave); }
+    .salidas td[data-col="formato"]::before { content: "Formato: "; }
+    .salidas td[data-col="anden"] { order: 1; }
+    .salidas td[data-col="estado"] { order: 1; text-align: right; }
+  }
+
+  /* Avisos al viajero: cinta en movimiento */
+  .avisos { overflow: hidden; background: var(--ambar); color: var(--fondo); padding: 16px 0; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .cinta { display: flex; gap: 48px; width: max-content; animation: cinta 40s linear infinite; }
+  .cinta span::before { content: "▲ "; }
+  @keyframes cinta { to { transform: translateX(-50%); } }
+
+  /* Billete = contacto */
+  .billete {
+    max-width: 880px; display: grid; grid-template-columns: 1fr; background: var(--claro); color: var(--fondo);
+    --muesca: radial-gradient(circle at 0 50%, transparent 14px, #000 15px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 14px, #000 15px) right / 51% 100% no-repeat;
+    -webkit-mask: var(--muesca); mask: var(--muesca);
+  }
+  @media (min-width: 820px) { .billete { grid-template-columns: 1fr 240px; } }
+  .billete form { padding: 32px clamp(24px, 4vw, 44px); }
+  .billete .talon { padding: 32px; border-top: 2px dashed var(--fondo); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+  @media (min-width: 820px) { .billete .talon { border-top: 0; border-left: 2px dashed var(--fondo); } }
+  .billete .talon b { font-family: var(--titulo); font-size: 44px; line-height: .9; text-transform: uppercase; }
+  .campos { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 620px) { .campos { grid-template-columns: 1fr 1fr; } .campos .ancho { grid-column: 1 / -1; } }
+  label { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; color: #4a463e; }
+  input, textarea { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; background: #fffaf0; border: 2px solid var(--fondo); border-radius: 0; color: var(--fondo); }
+  textarea { min-height: 110px; resize: vertical; }
+  button { margin-top: 20px; font: inherit; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; padding: 16px 24px; background: var(--fondo); color: var(--ambar); border: 0; cursor: pointer; }
+  button:hover { background: #000; }
+  footer { padding: 24px var(--margen); color: var(--suave); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-top: 1px solid #2c2c2a; }
+
+  @media (prefers-reduced-motion: reduce) { .cinta { animation: none; flex-wrap: wrap; width: auto; padding: 0 var(--margen); } }
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <span>Giovanny Olmos Espejel · Agile coach</span>
+  <nav aria-label="Principal"><a href="#salidas">Salidas</a><a href="#billete">Escríbeme</a></nav>
+</header>
+
+<main>
+  <div class="tablero">
+    <div class="cab"><span>Salidas · Departures</span><span class="reloj" id="reloj" aria-hidden="true">--:--</span></div>
+    <p class="etiqueta">Próxima parada</p>
+    <h1 aria-live="polite"><span id="destino-texto" class="visually-hidden" style="font-size:16px;position:absolute;left:-9999px">Equipos que deciden mejor</span></h1>
+    <div class="flaps" id="flaps" aria-hidden="true"></div>
+    <p class="intro">Soy <strong>Giovanny Olmos Espejel</strong>. Acompaño a equipos, líderes y organizaciones en el viaje de cambiar su forma de trabajar. Sin destinos de catálogo: elegimos juntos la siguiente parada.</p>
+  </div>
+
+  <section id="salidas" aria-labelledby="t-salidas">
+    <h2 id="t-salidas">Salidas <span>programadas</span></h2>
+    <table class="salidas">
+      <thead><tr><th>Andén</th><th>Destino</th><th>Formato</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-col="anden"><span class="anden">01</span></td>
+          <td data-col="destino"><span class="destino">Talleres y formación</span><span class="detalle">Retrospectivas que vuelven a servir, Scrum y Kanban con ejemplos de tu equipo, facilitación para que hablen todas las voces.</span></td>
+          <td data-col="formato">Medio día a 3 jornadas</td>
+          <td data-col="estado"><span class="estado">Embarcando</span></td>
+        </tr>
+        <tr>
+          <td data-col="anden"><span class="anden">02</span></td>
+          <td data-col="destino"><span class="destino">Liderazgo y decisiones</span><span class="detalle">Para que decidir deje de costar tres reuniones: quién decide, con qué información y cómo se revisa.</span></td>
+          <td data-col="formato">Individual o en grupo</td>
+          <td data-col="estado"><span class="estado">A tiempo</span></td>
+        </tr>
+        <tr>
+          <td data-col="anden"><span class="anden">03</span></td>
+          <td data-col="destino"><span class="destino">Transformación ágil</span><span class="detalle">Sin recetas: observamos, elegimos el primer cambio que más alivia y medimos antes del siguiente paso.</span></td>
+          <td data-col="formato">De 3 a 12 meses</td>
+          <td data-col="estado"><span class="estado">A tiempo</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="avisos" aria-label="Avisos al viajero">
+    <div class="cinta">
+      <span>Se ruega escuchar antes de proponer</span><span>Los cambios pequeños llegan antes</span><span>El destino puede cambiar en cada retrospectiva</span><span>El objetivo es que viajéis sin mí</span>
+      <span aria-hidden="true">Se ruega escuchar antes de proponer</span><span aria-hidden="true">Los cambios pequeños llegan antes</span><span aria-hidden="true">El destino puede cambiar en cada retrospectiva</span><span aria-hidden="true">El objetivo es que viajéis sin mí</span>
+    </div>
+  </div>
+
+  <section id="billete" aria-labelledby="t-billete">
+    <h2 id="t-billete">Saca tu <span>billete</span></h2>
+    <div class="billete">
+      <!-- BORRADOR: sustituir correo@ejemplo.com por la dirección real -->
+      <form action="mailto:correo@ejemplo.com" method="post" enctype="text/plain">
+        <div class="campos">
+          <div><label for="b-nombre">Pasajero/a</label><input id="b-nombre" name="nombre" autocomplete="name" required></div>
+          <div><label for="b-correo">Correo</label><input id="b-correo" name="correo" type="email" autocomplete="email" required></div>
+          <div class="ancho"><label for="b-mensaje">¿Desde dónde sale tu equipo y a dónde quiere llegar?</label><textarea id="b-mensaje" name="mensaje" required></textarea></div>
+        </div>
+        <button type="submit">Escríbeme</button>
+      </form>
+      <div class="talon" aria-hidden="true">
+        <span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase">Billete abierto</span>
+        <b>Ida<br>sin vuelta</b>
+        <span style="font-size:12px">Válido para una primera conversación</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><span>Giovanny Olmos Espejel · Agile coach</span><span>Horarios sujetos a mejora continua</span></footer>
+
+<script>
+  // Reloj de estación
+  (function () {
+    var r = document.getElementById("reloj");
+    function tic() { var d = new Date(); r.textContent = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+    tic(); setInterval(tic, 15000);
+  })();
+
+  // Momento firma: tablero de letras que giran hasta formar el destino
+  (function () {
+    var destinos = ["EQUIPOS QUE DECIDEN", "LIDERES QUE ESCUCHAN", "ORGANIZACIONES QUE APRENDEN"];
+    var legibles = ["Equipos que deciden", "Líderes que escuchan", "Organizaciones que aprenden"];
+    var abc = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+    var cont = document.getElementById("flaps");
+    var txt = document.getElementById("destino-texto");
+    var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var i = 0;
+
+    function pintar(frase) {
+      cont.innerHTML = "";
+      return frase.split(" ").map(function (pal) {
+        var p = document.createElement("span"); p.className = "palabra";
+        var celdas = pal.split("").map(function (ch) {
+          var c = document.createElement("span"); c.className = "flap"; c.textContent = quieto ? ch : " ";
+          p.appendChild(c); return { el: c, fin: ch };
+        });
+        cont.appendChild(p); return celdas;
+      }).flat();
+    }
+    function girar(frase) {
+      var celdas = pintar(frase);
+      if (quieto) return;
+      celdas.forEach(function (c, k) {
+        var vueltas = 6 + k * 2 + Math.floor(Math.random() * 4), n = 0;
+        var t = setInterval(function () {
+          n++;
+          if (n >= vueltas) { c.el.textContent = c.fin; clearInterval(t); }
+          else c.el.textContent = abc[Math.floor(Math.random() * abc.length)];
+        }, 55);
+      });
+    }
+    function siguiente() { txt.textContent = legibles[i]; girar(destinos[i]); i = (i + 1) % destinos.length; }
+    siguiente();
+    if (!quieto) setInterval(siguiente, 5200);
+  })();
+</script>
+</body>
+</html>

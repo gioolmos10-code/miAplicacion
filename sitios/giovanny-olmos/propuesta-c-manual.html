@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giovanny Olmos Espejel · Manual de supervivencia</title>
+<meta name="description" content="Giovanny Olmos Espejel, agile coach. Talleres, liderazgo y transformación ágil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Propuesta C — «Manual de supervivencia para equipos»: un fanzine impreso en risografía */
+  :root {
+    --papel: #F2EBDD;
+    --tinta: #1A1A2E;
+    --azul: #1F3DA8;
+    --rosa: #FF4FA3;
+    --amarillo: #FFD60A;
+    --titulo: "Bowlby One", Impact, sans-serif;
+    --texto: "Courier Prime", "Courier New", monospace;
+    --margen: clamp(16px, 5vw, 64px);
+    --dx: 6px; --dy: 4px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--tinta); font-family: var(--texto); font-size: 18px; line-height: 1.55;
+    background-color: var(--papel);
+    background-image: radial-gradient(rgba(26,26,46,.06) 1px, transparent 1.2px);
+    background-size: 5px 5px;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px dashed var(--azul); outline-offset: 4px; }
+
+  .tira { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; padding: 12px var(--margen); border-bottom: 3px solid var(--tinta); font-weight: 700; text-transform: uppercase; font-size: 14px; letter-spacing: .04em; }
+  .tira nav { display: flex; gap: 18px; }
+
+  /* Portada */
+  .portada { position: relative; overflow: hidden; padding: clamp(40px, 8vw, 100px) var(--margen) clamp(56px, 8vw, 110px); }
+  .trama {
+    position: absolute; z-index: 0; right: -8vw; top: 6%; width: min(70vw, 620px); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(var(--amarillo) 38%, transparent 40%) 0 0 / 14px 14px;
+    -webkit-mask: radial-gradient(circle, #000 35%, transparent 71%); mask: radial-gradient(circle, #000 35%, transparent 71%);
+  }
+  h1 {
+    position: relative; z-index: 1; margin: 0; font-family: var(--titulo); font-weight: 400; text-transform: uppercase;
+    font-size: clamp(30px, 8.4vw, 148px); line-height: .9; overflow-wrap: anywhere; color: var(--azul); letter-spacing: -.01em;
+    text-shadow: var(--dx) var(--dy) 0 var(--rosa);
+    transition: text-shadow .3s ease-out;
+  }
+  h1 small { display: block; font-size: max(17px, .36em); line-height: 1.05; color: var(--tinta); text-shadow: none; margin-top: .4em; }
+  .sello {
+    position: absolute; z-index: 2; right: var(--margen); bottom: 24px;
+    width: 150px; height: 150px; border-radius: 50%; background: var(--rosa); color: var(--tinta);
+    display: grid; place-items: center; text-align: center; padding: 18px; font-weight: 700; font-size: 14px; line-height: 1.2; text-transform: uppercase;
+    transform: rotate(12deg);
+  }
+  .firma { position: relative; z-index: 1; max-width: 40ch; margin: 36px 0 0; font-size: clamp(18px, 1.8vw, 21px); }
+  .firma b { background: var(--amarillo); padding: 0 4px; }
+  @media (max-width: 640px) { .sello { position: relative; right: auto; bottom: auto; margin: 28px 0 0 auto; width: 128px; height: 128px; font-size: 12px; } }
+
+  /* Capítulos */
+  section { padding: clamp(48px, 8vw, 100px) var(--margen); border-top: 3px solid var(--tinta); }
+  h2 { font-family: var(--titulo); font-weight: 400; text-transform: uppercase; font-size: clamp(34px, 6vw, 78px); line-height: .95; margin: 0 0 40px; color: var(--tinta); }
+  h2 span { color: var(--azul); text-shadow: 4px 3px 0 var(--rosa); }
+  .capitulos { display: grid; gap: 28px; grid-template-columns: 1fr; }
+  @media (min-width: 960px) { .capitulos { grid-template-columns: repeat(12, 1fr); gap: 32px; } .c1 { grid-column: 1 / 8; } .c2 { grid-column: 6 / 13; } .c3 { grid-column: 2 / 9; } }
+  .capitulo { position: relative; background: var(--papel); border: 3px solid var(--tinta); padding: 28px clamp(20px, 3vw, 36px) 32px; }
+  .c1 { transform: rotate(-.8deg); } .c2 { transform: rotate(.9deg); } .c3 { transform: rotate(-.4deg); }
+  .capitulo .n { position: absolute; top: -22px; left: 20px; background: var(--azul); color: var(--papel); font-weight: 700; text-transform: uppercase; font-size: 14px; padding: 6px 12px; letter-spacing: .06em; }
+  .capitulo h3 { font-family: var(--titulo); font-weight: 400; text-transform: uppercase; font-size: clamp(26px, 3vw, 38px); line-height: 1; margin: 8px 0 18px; }
+  .capitulo dl { margin: 0; }
+  .capitulo dt { font-weight: 700; text-transform: uppercase; font-size: 14px; letter-spacing: .06em; }
+  .capitulo dt.sintoma { color: #B0126A; }
+  .capitulo dt.remedio { color: var(--azul); margin-top: 14px; }
+  .capitulo dd { margin: 4px 0 0; }
+  .capitulo dd.cita { font-style: italic; }
+
+  /* Reglas de oro */
+  .reglas { list-style: none; counter-reset: r; margin: 0; padding: 0; display: grid; gap: 16px; max-width: 980px; }
+  .reglas li { counter-increment: r; display: grid; grid-template-columns: 64px 1fr; gap: 16px; align-items: baseline; font-size: clamp(20px, 2.4vw, 28px); font-weight: 700; line-height: 1.25; }
+  .reglas li::before { content: counter(r, decimal-leading-zero); font-family: var(--titulo); color: var(--rosa); -webkit-text-stroke: 1.5px var(--tinta); font-size: 1.6em; line-height: 1; }
+
+  /* Cupón de contacto */
+  .cupon { position: relative; max-width: 760px; border: 3px dashed var(--tinta); padding: clamp(24px, 4vw, 44px); background: var(--amarillo); }
+  .cupon .tijeras { position: absolute; top: -17px; left: 28px; background: var(--papel); padding: 0 8px; font-size: 24px; line-height: 1; }
+  .cupon p { margin: 0 0 20px; max-width: 46ch; }
+  label { display: block; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: .06em; margin: 16px 0 4px; }
+  input, textarea { width: 100%; font: inherit; padding: 10px 12px; background: var(--papel); border: 3px solid var(--tinta); border-radius: 0; color: var(--tinta); }
+  textarea { min-height: 120px; resize: vertical; }
+  button { margin-top: 24px; font-family: var(--titulo); text-transform: uppercase; font-size: 22px; padding: 14px 28px; background: var(--azul); color: var(--papel); border: 3px solid var(--tinta); box-shadow: 5px 5px 0 var(--rosa); cursor: pointer; }
+  button:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--rosa); }
+  footer { padding: 24px var(--margen); border-top: 3px solid var(--tinta); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 14px; }
+
+  @media (prefers-reduced-motion: reduce) { h1 { transition: none; } button:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<header class="tira">
+  <span>Fanzine Nº 1 · Tirada limitada</span>
+  <nav aria-label="Principal"><a href="#capitulos">Capítulos</a><a href="#cupon">Escríbeme</a></nav>
+</header>
+
+<main>
+  <div class="portada" id="portada">
+    <div class="trama" aria-hidden="true"></div>
+    <h1>Manual de supervivencia para equipos<small>(y para quienes los lideran)</small></h1>
+    <p class="firma">Escrito y facilitado por <b>Giovanny Olmos Espejel</b>, agile coach. Para equipos que quieren trabajar mejor sin perder la cabeza en el intento.</p>
+    <div class="sello" aria-hidden="true">Sin recetas mágicas garantizado</div>
+  </div>
+
+  <section id="capitulos" aria-labelledby="t-cap">
+    <h2 id="t-cap">Síntomas y <span>remedios</span></h2>
+    <div class="capitulos">
+      <article class="capitulo c1">
+        <span class="n">Capítulo 1</span>
+        <h3>Talleres y formación</h3>
+        <dl>
+          <dt class="sintoma">Síntoma</dt>
+          <dd class="cita">«Las retrospectivas se han convertido en un trámite y siempre hablan los mismos.»</dd>
+          <dt class="remedio">Remedio</dt>
+          <dd>Talleres prácticos de retrospectivas, Scrum, Kanban y facilitación, con ejemplos de vuestro día a día. De medio día a tres jornadas.</dd>
+        </dl>
+      </article>
+      <article class="capitulo c2">
+        <span class="n">Capítulo 2</span>
+        <h3>Liderazgo y decisiones</h3>
+        <dl>
+          <dt class="sintoma">Síntoma</dt>
+          <dd class="cita">«Decidir algo nos cuesta tres reuniones y al final nadie sabe quién lo decidió.»</dd>
+          <dt class="remedio">Remedio</dt>
+          <dd>Acompañamiento a líderes para aclarar quién decide, con qué información y cómo se revisa lo decidido. Sesiones individuales o en grupo.</dd>
+        </dl>
+      </article>
+      <article class="capitulo c3">
+        <span class="n">Capítulo 3</span>
+        <h3>Transformación ágil</h3>
+        <dl>
+          <dt class="sintoma">Síntoma</dt>
+          <dd class="cita">«Decimos que hacemos ágil, pero todo sigue igual que antes.»</dd>
+          <dt class="remedio">Remedio</dt>
+          <dd>Observamos cómo trabajáis hoy, elegimos el primer cambio que más alivia y medimos si funcionó antes de seguir. De 3 a 12 meses.</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-reglas">
+    <h2 id="t-reglas">Reglas de <span>oro</span></h2>
+    <ol class="reglas">
+      <li>Primero escucho. Luego propongo.</li>
+      <li>Un experimento de dos semanas vale más que un plan de un año.</li>
+      <li>Si después de mí seguís necesitándome, algo hice mal.</li>
+    </ol>
+  </section>
+
+  <section id="cupon" aria-labelledby="t-cupon">
+    <h2 id="t-cupon">Recorta y <span>envía</span></h2>
+    <div class="cupon">
+      <span class="tijeras" aria-hidden="true">✂</span>
+      <p>Cuéntame en dos líneas qué le pasa a tu equipo. Te respondo con una primera idea, sin compromiso.</p>
+      <!-- BORRADOR: sustituir correo@ejemplo.com por la dirección real -->
+      <form action="mailto:correo@ejemplo.com" method="post" enctype="text/plain">
+        <label for="c-nombre">Nombre</label>
+        <input id="c-nombre" name="nombre" autocomplete="name" required>
+        <label for="c-correo">Correo</label>
+        <input id="c-correo" name="correo" type="email" autocomplete="email" required>
+        <label for="c-mensaje">Síntoma principal</label>
+        <textarea id="c-mensaje" name="mensaje" required></textarea>
+        <button type="submit">Escríbeme</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><span>Giovanny Olmos Espejel · Agile coach</span><span>Impreso con dos tintas y muchas retrospectivas</span></footer>
+
+<script>
+  // Momento firma: el desajuste de tintas de la portada sigue al puntero y se «alinea» al acercarse al título.
+  (function () {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var h1 = document.querySelector("h1");
+    document.getElementById("portada").addEventListener("pointermove", function (e) {
+      var r = h1.getBoundingClientRect();
+      var x = (e.clientX - (r.left + r.width / 2)) / r.width;
+      var y = (e.clientY - (r.top + r.height / 2)) / r.height;
+      h1.style.setProperty("--dx", (x * 14).toFixed(1) + "px");
+      h1.style.setProperty("--dy", (y * 10).toFixed(1) + "px");
+    });
+  })();
+</script>
+</body>
+</html>
